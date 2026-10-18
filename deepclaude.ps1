@@ -113,7 +113,7 @@ if ($Cost) {
     Write-Host "  DeepSeek        `$0.44      `$0.87      `$0.004" -ForegroundColor Green
     Write-Host "  OpenRouter      `$0.44      `$0.87      (provider)"
     Write-Host "  Fireworks       `$1.74      `$3.48      (provider)"
-    Write-Host "  UplinkSwitch    `$2.40      `$6.00      `$0.12     (Claude Opus 5.5)"
+    Write-Host "  UplinkSwitch    `$2.10      `$6.00      `$0.12     (Claude Opus 5.5)"
     Write-Host "  Anthropic       `$3.00      `$15.00     `$0.30"
     Write-Host ""
     Write-Host "  Monthly estimate (heavy use): `$30-80 vs `$200 Anthropic" -ForegroundColor Green

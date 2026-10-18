@@ -134,7 +134,7 @@ show_cost() {
     echo "  DeepSeek        \$0.44      \$0.87      \$0.004"
     echo "  OpenRouter      \$0.44      \$0.87      (provider)"
     echo "  Fireworks       \$1.74      \$3.48      (provider)"
-    echo "  UplinkSwitch    \$2.40      \$6.00      \$0.12     (Claude Opus 5.5)"
+    echo "  UplinkSwitch    \$2.10      \$6.00      \$0.12     (Claude Opus 5.5)"
     echo "  Anthropic       \$3.00      \$15.00     \$0.30"
     echo ""
     echo "  Monthly estimate (heavy use, 25 days): \$30-80"

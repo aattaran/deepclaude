@@ -61,7 +61,7 @@ deepclaude                  # Launch Claude Code with DeepSeek V4 Pro
 deepclaude --status         # Show available backends and keys
 deepclaude --backend or     # Use OpenRouter (cheapest, $0.44/M input)
 deepclaude --backend fw     # Use Fireworks AI (fastest, US servers)
-deepclaude --backend ul     # Use UplinkSwitch (Claude Opus 5.5 at $2.40/M in, $6.00/M out)
+deepclaude --backend ul     # Use UplinkSwitch (Claude Opus 5.5 at $2.10/M in, $6.00/M out)
 deepclaude --backend anthropic  # Normal Claude Code (when you need Opus)
 deepclaude --cost           # Show pricing comparison
 deepclaude --benchmark      # Latency test across all providers
@@ -90,7 +90,7 @@ Claude Code reads these environment variables to determine where to send API cal
 | **DeepSeek** (default) | `--backend ds` | $0.44 | $0.87 | China | Auto context caching (120x cheaper on repeat turns) |
 | **OpenRouter** | `--backend or` | $0.44 | $0.87 | US | Cheapest, lowest latency from US/EU |
 | **Fireworks AI** | `--backend fw` | $1.74 | $3.48 | US | Fastest inference |
-| **UplinkSwitch** | `--backend ul` | $2.40 | $6.00 | n/a | Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5 under their own ids, Anthropic Messages format. Anthropic lists Opus 5.5 at $4.00 / $20.00 |
+| **UplinkSwitch** | `--backend ul` | $2.10 | $6.00 | n/a | Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5 under their own ids, Anthropic Messages format. Anthropic lists Opus 5.5 at $4.00 / $20.00 |
 | **Anthropic** | `--backend anthropic` | $3.00 | $15.00 | US | Original Claude Opus (for hard problems) |
 
 ### Setup per backend
