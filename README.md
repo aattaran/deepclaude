@@ -4,6 +4,9 @@ Use Claude Code's autonomous agent loop with **DeepSeek V4 Pro**, **OpenRouter**
 
 ![Remote control running DeepSeek V4 Pro in the browser](screenshots/remote-control-deepseek.png)
 
+> [!TIP]
+> **Want $0 API billing using your existing subscriptions?** Check out **[subagents-mcp](https://github.com/aattaran/subagents-mcp)** — use your Google (Gemini via `agy`), ChatGPT (Codex), and Claude subscriptions directly inside `claude.ai` and Claude Code with zero API keys.
+
 ## What this does
 
 Claude Code is the best autonomous coding agent — but it costs $200/month with usage caps. DeepSeek V4 Pro scores 96.4% on LiveCodeBench and costs $0.87/M output tokens.
