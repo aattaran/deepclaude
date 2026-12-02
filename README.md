@@ -333,6 +333,6 @@ MIT
 ## Built by Ali Attaran
 
 - **New ($0 API billing):** [subagents-mcp](https://github.com/aattaran/subagents-mcp) — use DeepSeek/Qwen/GLM (Ollama), Kimi Code, Gemini (`agy` + `gemini`), Codex, and Claude inside Claude Code and `claude.ai` with zero API keys.
-- **Newsletter (new open-source drops & engineering teardowns):** [Subscribe on Substack](https://alieyar.substack.com)
+- **Newsletter (new open-source drops & engineering teardowns):** [Subscribe on Substack](https://alizoops.substack.com)
 - **Follow upcoming releases:** [@aattaran](https://github.com/aattaran) · All tools & apps: [zoops.dev](https://zoops.dev)
 - **Contact:** `ali@zoops.dev`
