@@ -5,7 +5,7 @@ Use Claude Code's autonomous agent loop with **DeepSeek V4 Pro**, **OpenRouter**
 ![Remote control running DeepSeek V4 Pro in the browser](screenshots/remote-control-deepseek.png)
 
 > [!TIP]
-> **Want $0 API billing using your existing subscriptions?** Check out **[subagents-mcp](https://github.com/aattaran/subagents-mcp)** — use your Google (Gemini via `agy`), ChatGPT (Codex), and Claude subscriptions directly inside `claude.ai` and Claude Code with zero API keys.
+> **Want $0 API billing (no API keys)?** Check out **[subagents-mcp](https://github.com/aattaran/subagents-mcp)** — use **DeepSeek / Qwen / GLM (local Ollama)**, **Kimi Code**, **Gemini (`agy` + `gemini`)**, **Codex**, and **Claude** inside `claude.ai` and Claude Code in 1 command (`claude mcp add subagents -- npx -y github:aattaran/subagents-mcp`).
 
 ## What this does
 
