@@ -327,3 +327,11 @@ The proxy starts automatically and stops when the session ends. See [proxy/READM
 ## License
 
 MIT
+
+---
+
+## Built by Ali Attaran
+
+- **New ($0 API billing):** [subagents-mcp](https://github.com/aattaran/subagents-mcp) — use your existing Google (Gemini via `agy`), ChatGPT (Codex), and Claude subscriptions inside Claude Code and `claude.ai` with zero API keys.
+- **Follow upcoming releases:** [@aattaran](https://github.com/aattaran) (IDE agent launchers, multi-machine bridges, and local-first AI dev tools).
+- **Contact:** `ali@zoops.dev`
