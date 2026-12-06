@@ -6,6 +6,8 @@ Use Claude Code's autonomous agent loop with **DeepSeek V4 Pro**, **OpenRouter**
 
 > [!TIP]
 > **Want $0 API billing (no API keys)?** Check out **[subagents-mcp](https://github.com/aattaran/subagents-mcp)** — use **DeepSeek / Qwen / GLM (local Ollama)**, **Kimi Code**, **Gemini (`agy` + `gemini`)**, **Codex**, and **Claude** inside `claude.ai` and Claude Code in 1 command (`claude mcp add subagents -- npx -y github:aattaran/subagents-mcp`).
+>
+> **Why DeepSeek as your builder? ([126-run live benchmark](https://aattaran.github.io/agent-orchestration-bench/)):** Across 8 models & 4 providers, `DeepSeek Flash` ($0.03/build, 118s avg) matched top-tier models on pass@1 and pairing it with a cross-family reviewer ran **2.8× faster** with up to **3× more real bugs caught** than top-tier builder + cheap reviewer ([data & charts](https://github.com/aattaran/agent-orchestration-bench)).
 
 ## What this does
 
@@ -332,6 +334,7 @@ MIT
 
 ## Built by Ali Attaran
 
+- **126-Run Multi-Model Benchmark:** [Interactive Dashboard](https://aattaran.github.io/agent-orchestration-bench/) · [GitHub Data](https://github.com/aattaran/agent-orchestration-bench) · [Engineering Write-Up](https://zoops.dev/blog/agent-orchestration-bench)
 - **New ($0 API billing):** [subagents-mcp](https://github.com/aattaran/subagents-mcp) — use DeepSeek/Qwen/GLM (Ollama), Kimi Code, Gemini (`agy` + `gemini`), Codex, and Claude inside Claude Code and `claude.ai` with zero API keys.
 - **Newsletter (new open-source drops & engineering teardowns):** [Subscribe on Substack](https://alizoops.substack.com)
 - **Follow upcoming releases:** [@aattaran](https://github.com/aattaran) · All tools & apps: [zoops.dev](https://zoops.dev)
