@@ -334,8 +334,9 @@ MIT
 
 ## Built by Ali Attaran
 
+- **Multi-Model Agent Stack ([ai.zoops.dev](https://ai.zoops.dev)):** [agent-bridge-mcp](https://github.com/aattaran/agent-bridge-mcp) (real-time cross-terminal/IDE MCP mesh + `claude.ai` OAuth 2.1 + Routine `/fire` webhooks) · [vscode-agent-launcher](https://github.com/aattaran/vscode-agent-launcher) (spawn visible interactive agent tabs in VS Code)
 - **126-Run Multi-Model Benchmark:** [Interactive Dashboard](https://aattaran.github.io/agent-orchestration-bench/) · [GitHub Data](https://github.com/aattaran/agent-orchestration-bench) · [Engineering Write-Up](https://zoops.dev/blog/agent-orchestration-bench)
-- **New ($0 API billing):** [subagents-mcp](https://github.com/aattaran/subagents-mcp) — use DeepSeek/Qwen/GLM (Ollama), Kimi Code, Gemini (`agy` + `gemini`), Codex, and Claude inside Claude Code and `claude.ai` with zero API keys.
+- **Subscription-Only ($0 API billing):** [subagents-mcp](https://github.com/aattaran/subagents-mcp) — use DeepSeek/Qwen/GLM (Ollama), Kimi Code, Gemini (`agy` + `gemini`), Codex, and Claude inside Claude Code and `claude.ai` with zero API keys.
 - **Newsletter (new open-source drops & engineering teardowns):** [Subscribe on Substack](https://alizoops.substack.com)
 - **Follow upcoming releases:** [@aattaran](https://github.com/aattaran) · All tools & apps: [zoops.dev](https://zoops.dev)
 - **Contact:** `ali@zoops.dev`
