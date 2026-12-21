@@ -326,6 +326,20 @@ claude remote-control
 
 The proxy starts automatically and stops when the session ends. See [proxy/README.md](proxy/README.md) for technical details.
 
+## Related Resources
+
+*(Third-party partner — 1-month collaboration)*
+
+<a href="https://mozhenzhen.com/go/deepclaude">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="screenshots/mozhenzhen-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="screenshots/mozhenzhen-light.png">
+    <img alt="Mozhenzhen" src="screenshots/mozhenzhen-light.png" width="600">
+  </picture>
+</a>
+
+Stop overpaying for AI — compare API & coding plan costs, verify models, claim free credits & query via zero-key MCP for free at [mozhenzhen.com](https://mozhenzhen.com/go/deepclaude).
+
 ## License
 
 MIT
