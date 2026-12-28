@@ -24,12 +24,14 @@ const MODEL_REMAP = {
     },
 };
 
+// DeepSeek is listed at its off-peak price, it charges double at peak hours.
+// OpenRouter is listed at its lowest provider price.
 const PRICING_PER_M = {
-    deepseek:   { input: 0.44,  output: 0.87 },
-    openrouter: { input: 0.44,  output: 0.87 },
+    deepseek:   { input: 0.66,  output: 1.98 },
+    openrouter: { input: 0.89,  output: 1.51 },
     fireworks:  { input: 1.74,  output: 3.48 },
     anthropic:  { input: 3.00,  output: 15.00 },
-    _single:    { input: 0.44,  output: 0.87 },
+    _single:    { input: 0.66,  output: 1.98 },
 };
 
 /**

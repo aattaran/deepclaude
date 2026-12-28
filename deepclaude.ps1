@@ -4,7 +4,7 @@
 
 .USAGE
     deepclaude                      # DeepSeek V4 Pro (default)
-    deepclaude --backend or         # OpenRouter (cheapest)
+    deepclaude --backend or         # OpenRouter (lowest output price)
     deepclaude --backend fw         # Fireworks AI (fastest)
     deepclaude --backend anthropic  # Normal Claude Code
     deepclaude --remote             # Remote control + DeepSeek (browser URL)
@@ -83,7 +83,7 @@ if ($Status) {
     Write-Host "    FIREWORKS_API_KEY:   $(Get-KeyDisplay $FireworksKey)"
     Write-Host "`n  Backends:" -ForegroundColor Yellow
     Write-Host "    deepclaude              # DeepSeek V4 Pro (default)"
-    Write-Host "    deepclaude -b or        # OpenRouter (cheapest)"
+    Write-Host "    deepclaude -b or        # OpenRouter (lowest output price)"
     Write-Host "    deepclaude -b fw        # Fireworks AI (fastest)"
     Write-Host "    deepclaude -b anthropic # Normal Claude Code"
     Write-Host ""
@@ -97,10 +97,12 @@ if ($Cost) {
     Write-Host ""
     Write-Host "  Provider        Input/M    Output/M   Cache Hit/M" -ForegroundColor Yellow
     Write-Host "  ----------      --------   --------   -----------"
-    Write-Host "  DeepSeek        `$0.44      `$0.87      `$0.004" -ForegroundColor Green
-    Write-Host "  OpenRouter      `$0.44      `$0.87      (provider)"
+    Write-Host "  DeepSeek        `$0.66      `$1.98      `$0.022" -ForegroundColor Green
+    Write-Host "  OpenRouter      `$0.89      `$1.51      (provider)"
     Write-Host "  Fireworks       `$1.74      `$3.48      (provider)"
     Write-Host "  Anthropic       `$3.00      `$15.00     `$0.30"
+    Write-Host ""
+    Write-Host "  DeepSeek charges double 01:00-04:00 and 06:00-10:00 UTC, Mon-Fri."
     Write-Host ""
     Write-Host "  Monthly estimate (heavy use): `$30-80 vs `$200 Anthropic" -ForegroundColor Green
     Write-Host ""
