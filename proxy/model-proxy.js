@@ -104,6 +104,14 @@ function normalizeJsonBody(buf) {
     return buf;
 }
 
+function bufferedHeaders(headers, body) {
+    // Node has already decoded the chunks. The outgoing body has a known size.
+    const result = { ...headers, 'content-length': body.length };
+    delete result['transfer-encoding'];
+    delete result.trailer;
+    return result;
+}
+
 function stripAllThinkingBlocks(body) {
     if (!body?.messages) return;
     for (const msg of body.messages) {
@@ -298,7 +306,6 @@ export function startModelProxy({ targetUrl, apiKey, startPort = 3200, backends,
             }
 
             const headers = { ...clientReq.headers, host: dest.host };
-            delete headers['content-length'];
 
             if (isModelCall) {
                 delete headers['authorization'];
@@ -358,7 +365,7 @@ export function startModelProxy({ targetUrl, apiKey, startPort = 3200, backends,
                     port: dest.port || 443,
                     path: fullPath,
                     method: clientReq.method,
-                    headers: { ...headers, 'content-length': body.length },
+                    headers: bufferedHeaders(headers, body),
                     timeout: REQUEST_TIMEOUT_MS,
                 };
 
@@ -388,8 +395,7 @@ export function startModelProxy({ targetUrl, apiKey, startPort = 3200, backends,
                                 const j = JSON.parse(fixed);
                                 if (j.usage) recordUsage(state.mode, j.usage.input_tokens, j.usage.output_tokens);
                             } catch {}
-                            const outHeaders = { ...proxyRes.headers, 'content-length': fixed.length };
-                            clientRes.writeHead(proxyRes.statusCode, outHeaders);
+                            clientRes.writeHead(proxyRes.statusCode, bufferedHeaders(proxyRes.headers, fixed));
                             clientRes.end(fixed);
                             console.log(`[MODEL-PROXY] #${reqId} done in ${((Date.now() - t0) / 1000).toFixed(1)}s (json, ${fixed.length}b)`);
                         });
