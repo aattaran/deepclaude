@@ -1,6 +1,6 @@
 # deepclaude
 
-Use Claude Code's autonomous agent loop with **DeepSeek V4 Pro**, **OpenRouter**, or any Anthropic-compatible backend. Same UX, 17x cheaper.
+Use Claude Code's autonomous agent loop with **DeepSeek V4 Pro**, **OpenRouter**, or any Anthropic-compatible backend. Same UX, 7x cheaper.
 
 ![Remote control running DeepSeek V4 Pro in the browser](screenshots/remote-control-deepseek.png)
 
@@ -11,14 +11,14 @@ Use Claude Code's autonomous agent loop with **DeepSeek V4 Pro**, **OpenRouter**
 
 ## What this does
 
-Claude Code is the best autonomous coding agent — but it costs $200/month with usage caps. DeepSeek V4 Pro scores 96.4% on LiveCodeBench and costs $0.87/M output tokens.
+Claude Code is the best autonomous coding agent — but it costs $200/month with usage caps. DeepSeek V4 Pro scores 96.4% on LiveCodeBench and costs $1.98/M output tokens.
 
 **deepclaude** swaps the brain while keeping the body:
 
 ```
 Your terminal
   +-- Claude Code CLI (tool loop, file editing, bash, git - unchanged)
-        +-- API calls -> DeepSeek V4 Pro ($0.87/M) instead of Anthropic ($15/M)
+        +-- API calls -> DeepSeek V4 Pro ($1.98/M) instead of Anthropic ($15/M)
 ```
 
 Everything works: file reading, editing, bash execution, subagent spawning, autonomous multi-step coding loops. The only difference is which model thinks.
@@ -64,7 +64,7 @@ sudo ln -s "$(pwd)/deepclaude.sh" /usr/local/bin/deepclaude
 ```bash
 deepclaude                  # Launch Claude Code with DeepSeek V4 Pro
 deepclaude --status         # Show available backends and keys
-deepclaude --backend or     # Use OpenRouter (cheapest, $0.44/M input)
+deepclaude --backend or     # Use OpenRouter (lowest output price, from $1.51/M)
 deepclaude --backend fw     # Use Fireworks AI (fastest, US servers)
 deepclaude --backend anthropic  # Normal Claude Code (when you need Opus)
 deepclaude --cost           # Show pricing comparison
@@ -91,10 +91,12 @@ Claude Code reads these environment variables to determine where to send API cal
 
 | Backend | Flag | Input/M | Output/M | Servers | Notes |
 |---|---|---|---|---|---|
-| **DeepSeek** (default) | `--backend ds` | $0.44 | $0.87 | China | Auto context caching (120x cheaper on repeat turns) |
-| **OpenRouter** | `--backend or` | $0.44 | $0.87 | US | Cheapest, lowest latency from US/EU |
+| **DeepSeek** (default) | `--backend ds` | $0.66 | $1.98 | China | Auto context caching (30x cheaper on repeat turns) |
+| **OpenRouter** | `--backend or` | from $0.89 | from $1.51 | US | Lowest output price, lowest latency from US/EU |
 | **Fireworks AI** | `--backend fw` | $1.74 | $3.48 | US | Fastest inference |
 | **Anthropic** | `--backend anthropic` | $3.00 | $15.00 | US | Original Claude Opus (for hard problems) |
+
+DeepSeek's prices are off-peak. From 01:00 to 04:00 and from 06:00 to 10:00 UTC, Monday to Friday, it charges double, except on Chinese public holidays ([DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing)).
 
 ### Setup per backend
 
@@ -124,7 +126,7 @@ export FIREWORKS_API_KEY="fw_..."        # macOS/Linux
 | Heavy (25 days/mo) | $200/mo (capped) | ~$50/mo | 75% |
 | With auto loops | $200/mo (capped) | ~$80/mo | 60% |
 
-DeepSeek's automatic context caching makes agent loops extremely cheap - after the first request, the system prompt and file context are cached at $0.004/M (vs $0.44/M uncached).
+DeepSeek's automatic context caching makes agent loops extremely cheap - after the first request, the system prompt and file context are cached at $0.022/M (vs $0.66/M uncached).
 
 ## What works and what doesn't
 
@@ -141,7 +143,7 @@ DeepSeek's automatic context caching makes agent loops extremely cheap - after t
 ### Doesn't work or degraded
 | Feature | Reason |
 |---|---|
-| Image/vision input | DeepSeek's Anthropic endpoint doesn't support images |
+| Image/vision input | DeepSeek V4 Pro doesn't read images (the endpoint replaces them with `[Unsupported Image]`), DeepSeek Flash does |
 | Parallel tool use | Supported by DeepSeek (up to 128 per call), but Claude Code sends tools sequentially by default |
 | MCP server tools | Not supported through compatibility layer |
 | Prompt caching savings | DeepSeek has its own caching (automatic), but Anthropic's `cache_control` is ignored |
@@ -258,15 +260,17 @@ Returns:
       "input_tokens": 125000,
       "output_tokens": 45000,
       "requests": 12,
-      "cost": 0.0941,
+      "cost": 0.1716,
       "anthropic_equivalent": 1.05
     }
   },
-  "total_cost": 0.0941,
+  "total_cost": 0.1716,
   "anthropic_equivalent": 1.05,
-  "savings": 0.9559
+  "savings": 0.8784
 }
 ```
+
+The tracker uses one off-peak price per backend. It doesn't know peak hours, cached input or the lower price of DeepSeek Flash, so read the numbers as an estimate.
 
 ## VS Code / Cursor integration
 
@@ -315,7 +319,7 @@ Remote control needs Anthropic's bridge for the WebSocket connection, but model 
 claude remote-control
   +-- Bridge WebSocket -> wss://bridge.claudeusercontent.com (Anthropic, hardcoded)
   +-- Model API calls  -> http://localhost:3200 (proxy)
-                            +-- /v1/messages -> DeepSeek ($0.87/M)
+                            +-- /v1/messages -> DeepSeek ($1.98/M)
                             +-- everything else -> Anthropic (passthrough)
 ```
 
